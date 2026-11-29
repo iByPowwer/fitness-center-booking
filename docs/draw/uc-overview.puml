@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+actor "Клиент" as Client
+actor "Тренер" as Coach
+actor "Администратор" as Admin
+rectangle "Система записи на тренировки фитнес-центра" {
+  usecase "UC-01 Авторизация" as UC01
+  usecase "UC-02 Запись на тренировку" as UC02
+  usecase "UC-03 Отмена записи" as UC03
+  usecase "UC-04 Управление расписанием тренера" as UC04
+  usecase "UC-05 Статистика и экспорт/импорт данных" as UC05
+  usecase "UC-06 Просмотр расписания" as UC06
+}
+Client -- UC01
+Client -- UC02
+Client -- UC03
+Client -- UC06
+Coach -- UC01
+Coach -- UC04
+Admin -- UC01
+Admin -- UC05
+UC02 ..> UC06 : <<include>>
+@enduml

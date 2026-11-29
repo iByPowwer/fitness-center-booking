@@ -1,0 +1,11 @@
+@startuml
+title SD-05A — Импорт данных
+actor "Администратор" as User
+participant ":Система" as System
+User -> System: 1. Импортировать данные(файл Excel)
+alt A3 — некорректный формат
+System --> User: 1а. Сообщение об ошибке: некорректный формат файла; импорт отменён
+else A2 — файл принят
+System --> User: 2. Сообщение об успешном импорте
+end
+@enduml
